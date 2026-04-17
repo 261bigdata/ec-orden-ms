@@ -1,0 +1,51 @@
+name: ec-orden-ms-prod
+
+services:
+  mysql-ec-orden-ms:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${EC_ORDEN_MS_MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${EC_ORDEN_MS_MYSQL_DATABASE}
+    ports:
+      - "29020:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p${EC_ORDEN_MS_MYSQL_ROOT_PASSWORD} || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    volumes:
+      - mysql_ec_orden_ms_data:/var/lib/mysql
+    networks:
+      - ec-orden-ms-net
+
+  ec-orden-ms:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mysql-ec-orden-ms:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE}
+      EC_KAFKA_BOOTSTRAP_SERVERS: ${EC_KAFKA_BOOTSTRAP_SERVERS}
+      EC_ORDEN_MS_DB_HOST: ${EC_ORDEN_MS_DB_HOST}
+      EC_ORDEN_MS_DB_PORT: ${EC_ORDEN_MS_DB_PORT}
+      EC_ORDEN_MS_DB_NAME: ${EC_ORDEN_MS_DB_NAME}
+      EC_ORDEN_MS_DB_USERNAME: ${EC_ORDEN_MS_DB_USERNAME}
+      EC_ORDEN_MS_DB_PASSWORD: ${EC_ORDEN_MS_DB_PASSWORD}
+    ports:
+      - "29021:9021"
+    networks:
+      - ec-orden-ms-net
+      - ec-kafka-prod-net
+
+volumes:
+  mysql_ec_orden_ms_data:
+
+networks:
+  ec-orden-ms-net:
+    name: ec-orden-ms-net
+  ec-kafka-prod-net:
+    external: true
+    name: ec-kafka-prod-net
