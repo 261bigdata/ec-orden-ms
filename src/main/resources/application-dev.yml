@@ -8,7 +8,7 @@ spring:
         livereload:
             enabled: true
     kafka:
-        bootstrap-servers: localhost:19092
+        bootstrap-servers: localhost:49092
     datasource:
         url: jdbc:mysql://localhost:19020/db_ec_orden_ms
         username: root

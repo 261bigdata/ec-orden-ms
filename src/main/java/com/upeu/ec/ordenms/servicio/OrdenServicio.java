@@ -37,7 +37,7 @@ public class OrdenServicio {
                 .total(ordenGuardada.getTotal())
                 .estado(ordenGuardada.getEstado())
                 .origen(applicationName)
-                .timestamp(Instant.now().getEpochSecond())
+                .timestamp(Instant.now().toEpochMilli())
                 .build();
 
         productorOrden.publicarOrdenCreada(eventoOrden);

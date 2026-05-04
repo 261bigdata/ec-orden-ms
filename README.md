@@ -1,4 +1,4 @@
-# ec-orden-ms
+﻿# ec-orden-ms
 
 Microservicio de ordenes con Spring Boot, MySQL y Kafka.
 
@@ -14,7 +14,7 @@ Package Name: com.upeu.ec.ordenms
 
 - App: `http://localhost:19021`
 - MySQL: `localhost:19020`
-- Kafka: `localhost:19092`
+- Kafka: `localhost:49092`
 - Topic: `orden-eventos`
 - Red Docker de Kafka en `dev`: `ec-kafka-dev-net`
 
@@ -39,7 +39,7 @@ Para trabajar con este proyecto necesitas:
 
 ## Fase 2: Levantar MySQL DEV de ec-orden-ms
 
-Antes de esta fase, Kafka `dev` debe estar levantado desde `ec-kafka`. Si ejecutas la aplicacion localmente, Spring puede conectarse a Kafka usando `localhost:19092`.
+Antes de esta fase, Kafka `dev` debe estar levantado desde `ec-kafka`. Si ejecutas la aplicacion localmente, Spring puede conectarse a Kafka usando `localhost:49092`.
 
 Ubicarse en:
 
@@ -204,3 +204,5 @@ Luego de hacer el `POST /ordenes`, debe aparecer algo como:
 ## Nota de produccion
 
 En `prod`, `ec-orden-ms` se conecta a la red externa `ec-kafka-prod-net`, que debe existir previamente al levantar el stack.
+
+
